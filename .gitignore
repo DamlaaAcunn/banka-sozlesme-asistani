@@ -1,0 +1,15 @@
+# Sanal ortam ve Python önbelleği
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Gizli ayarlar: API anahtarı asla GitHub'a gitmemeli
+.env
+
+# Örnek dışındaki dokümanlar (gerçek banka sözleşmeleri vb.)
+ozel_dokumanlar/
+
+# Editör dosyaları
+.vscode/
+.idea/

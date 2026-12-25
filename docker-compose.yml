@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: ai-postgres
+    environment:
+      POSTGRES_PASSWORD: egitim123   # sadece yerel geliştirme için
+      POSTGRES_DB: bankadb
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
