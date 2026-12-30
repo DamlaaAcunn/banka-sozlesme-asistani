@@ -54,6 +54,26 @@ flowchart LR
 | Dayanıklılık | 5xx hatalarında üstel bekleme ile yeniden deneme; servis yanıt vermezse API 503 döner | Dış servis kesintileri kullanıcıya anlamlı bir hata olarak yansır |
 | API | FastAPI, Pydantic ile istek doğrulama (3–500 karakter), sadece cevapta atıf yapılan kaynaklar döndürülür | Geçersiz istekler modele ulaşmadan reddedilir |
 
+## Değerlendirme
+
+Asistan, 20 soruluk bir test setiyle ölçülür (17 sözleşmeden cevaplanabilir soru, 3 kapsam dışı soru). Cevaplar iki yöntemle puanlanır: beklenen ifadeleri arayan kelime kontrolü ve cevabı anlamına göre değerlendiren ikinci bir model (LLM-as-judge).
+
+| Ölçüm | Sonuç |
+|---|---|
+| Getirme isabeti (doğru madde kaynaklar arasında) | 100% (17/17) |
+| İlk sıra isabeti | 94% (16/17) |
+| Doğru cevap (hakem) | 100% (17/17) |
+| Uydurma (hakem) | 0 |
+| Kapsam dışı sorularda doğru reddetme | 100% (3/3) |
+
+Eşik değeri (0.65) farklı değerler denenerek seçildi: 0.60–0.70 aralığında sonuçlar aynı kalırken 0.75'te getirme isabeti %82'ye düşüyor. Değerlendirme, kapsam dışı bir sorunun ("konut kredisi") anlamsal benzerlik ve kelime araması kapılarından geçtiğini, son katmanda modelin doğru şekilde reddettiğini gösterdi; bu durum tek bir eşikle çözülemediği için ölçüldü ve belgelendi.
+
+Test seti küçüktür ve sorular sözleşme bilinerek hazırlanmıştır; sonuçlar gerçek kullanıcı sorularındaki başarıyı doğrudan temsil etmez.
+
+python degerlendir.py --sadece-arama      # sadece arama (hızlı)
+python degerlendir.py --hakem             # arama + cevap + hakem
+python degerlendir.py --sadece-arama --esik 0.70
+
 ## Teknolojiler
 
 Python · FastAPI · PostgreSQL 17 · pgvector · Google Gemini (LLM ve embedding) · pypdf · Docker

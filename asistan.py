@@ -5,6 +5,7 @@ from ortak import vektorlestir, tekrar_dene, client
 MODEL = os.environ.get("MODEL_ADI", "gemini-3.5-flash-lite")
 ESIK = 0.65      # anlamsal kapı
 EN_FAZLA = 3     # modele en fazla kaç parça verilecek
+KELIME_ALT_ESIK = 0.0   # kelime kapısı için en düşük anlamsal benzerlik (0 = kapalı)
 
 SYSTEM = """Sen bir bankanın kredi kartı ve banka kartı sözleşmesi hakkında müşterilere yardımcı olan asistansın.
 Kurallar:
@@ -74,8 +75,8 @@ def getir(conn, soru):
 
     kabul_edilenler = []
     for baslik, icerik, s_bas, s_bit, benzerlik, vektor_sira, kelime_sira, rrf in satirlar:
-        if benzerlik >= ESIK or kelime_sira == 1:
-            kabul_edilenler.append({
+        if benzerlik >= ESIK or (kelime_sira == 1 and benzerlik >= KELIME_ALT_ESIK):        
+             kabul_edilenler.append({
                 "baslik": baslik,
                 "icerik": icerik,
                 "sayfa": sayfa_metni(s_bas, s_bit),
